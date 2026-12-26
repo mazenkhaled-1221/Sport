@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>تسجيل لاعب</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <main class="screen">
+    <h1 id="title">تسجيل لاعب</h1>
+    <form class="form" id="form">
+      <label>صورة اللاعب<input type="file" id="photoInput" accept="image/*"></label>
+      <label>الاسم<input name="name" required maxlength="60" pattern=".*\S.*"></label>
+      <label>المركز<select name="position" required><option value="">اختار المركز</option><option>حارس مرمى</option><option>مدافع</option><option>وسط</option><option>مهاجم</option></select></label>
+      <label>النادي<input name="club" required maxlength="60"></label>
+      <label>رقم القميص<input name="number" type="number" min="1" max="99" required></label>
+      <label>تاريخ الميلاد<input name="birth" type="date" required></label>
+      <label>الطول (سم)<input name="height" type="number" min="80" max="250" required></label>
+      <label>الوزن (كجم)<input name="weight" type="number" min="20" max="200" required></label>
+      <label>التقييم العام (OVR)<input name="ovr" type="number" min="1" max="99" required></label>
+      <label>صورة من النادي تأكد الـ OVR<input type="file" id="proofInput" accept="image/*" required></label>
+      <fieldset id="stats" class="form" hidden disabled style="border:0">
+        <label>مباريات<input name="matches" type="number" min="0" max="2000" value="0" required></label><label>أهداف<input name="goals" type="number" min="0" max="3000" value="0" required></label><label>تمريرات حاسمة<input name="assists" type="number" min="0" max="3000" value="0" required></label>
+      </fieldset>
+      <button type="submit" id="submit" class="share">تسجيل</button>
+    </form>
+  </main>
+  <script src="register.js"></script>
+</body>
+</html>

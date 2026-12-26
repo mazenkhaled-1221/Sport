@@ -12,31 +12,34 @@
     <h1>هوية اللاعب</h1>
 
     <section class="card profile">
-      <div class="avatar">صورة اللاعب</div>
-      <h2>[اسم اللاعب]</h2>
-      <p class="muted">[المركز] · [النادي]</p>
+      <div class="avatar" id="photo">صورة اللاعب</div>
+      <h2 id="name">[اسم اللاعب]</h2>
+      <p class="muted" id="club">[المركز] · [النادي]</p>
       <div class="chips">
-        <span class="chip">رقم [00]</span>
-        <span class="chip outline">OVR [00]</span>
+        <span class="chip" id="number">رقم [00]</span>
+        <span class="chip outline" id="ovr">OVR —</span>
       </div>
-   
+      
       <span class="status pending">قيد المراجعة</span>
     </section>
 
     <section class="stats">
-      <div class="card"><strong>—</strong><span>مباريات</span></div>
-      <div class="card"><strong>—</strong><span>أهداف</span></div>
-      <div class="card"><strong>—</strong><span>تمريرات حاسمة</span></div>
+      <div class="card"><strong id="matches">0</strong><span>مباريات</span></div>
+      <div class="card"><strong id="goals">0</strong><span>أهداف</span></div>
+      <div class="card"><strong id="assists">0</strong><span>تمريرات حاسمة</span></div>
     </section>
 
     <dl class="card details">
-      <div><dt>رقم اللاعب</dt><dd>[ID-000000]</dd></div>
-      <div><dt>تاريخ الميلاد</dt><dd>[يوم / شهر / سنة]</dd></div>
-      <div><dt>الطول · الوزن</dt><dd>[سم] · [كجم]</dd></div>
-      <div><dt>صلاحية البطاقة</dt><dd>[تاريخ الانتهاء]</dd></div>
+      <div><dt>رقم اللاعب</dt><dd id="pid">—</dd></div>
+      <div><dt>تاريخ الميلاد</dt><dd id="birth">—</dd></div>
+      <div><dt>الطول · الوزن</dt><dd id="body">—</dd></div>
+      <div><dt>صلاحية البطاقة</dt><dd>بعد التوثيق</dd></div>
     </dl>
 
     <button type="button" class="share">مشاركة البطاقة</button>
+    <a href="register.html" class="muted">تعديل البيانات</a>
+    <button type="button" class="delete" id="delete">مسح الأكونت</button>
   </main>
+  <script src="player.js"></script>
 </body>
 </html>
