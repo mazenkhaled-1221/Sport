@@ -13,17 +13,10 @@ if (old.id) {
   const stats = document.getElementById('stats');
   stats.hidden = stats.disabled = false;
 }
-
-function checkProof() {
-  proofInput.required = !old.proof || form.elements.ovr.value !== old.ovr;
-}
 for (const [key, value] of Object.entries(old)) {
   if (form.elements[key]) form.elements[key].value = value;
 }
-form.elements.ovr.addEventListener('input', checkProof);
-checkProof();
 form.elements.birth.max = new Date().toISOString().slice(0, 10);
-
 
 async function readPhoto(file, size = 400) {
   const img = await createImageBitmap(file);
@@ -42,7 +35,9 @@ form.addEventListener('submit', async (event) => {
     const file = photoInput.files[0];
     player.photo = file ? await readPhoto(file) : old.photo || '';
     const proof = proofInput.files[0];
-    player.proof = proof ? await readPhoto(proof, 1000) : old.proof;
+    
+    player.proof = proof ? await readPhoto(proof, 1000) : (player.ovr === old.ovr ? old.proof : '') || '';
+    player.club = player.club.trim() || 'لاعب حر';
     player.matches ??= '0';
     player.goals ??= '0';
     player.assists ??= '0';

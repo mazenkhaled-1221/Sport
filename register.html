@@ -6,7 +6,7 @@
   <title>تسجيل لاعب</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
-
+  
 </head>
 <body>
   <main class="screen">
@@ -15,13 +15,13 @@
       <label>صورة اللاعب<input type="file" id="photoInput" accept="image/*"></label>
       <label>الاسم<input name="name" required maxlength="60" pattern=".*\S.*"></label>
       <label>المركز<select name="position" required><option value="">اختار المركز</option><option>حارس مرمى</option><option>مدافع</option><option>وسط</option><option>مهاجم</option></select></label>
-      <label>النادي<input name="club" required maxlength="60"></label>
+      <label>النادي (اختياري)<input name="club" maxlength="60" placeholder="اسم النادي أو لاعب حر"><small>لو بتلعب في نادي اكتب اسمه، لو مش في نادي اكتب لاعب حر</small></label>
       <label>رقم القميص<input name="number" type="number" min="1" max="99" required></label>
       <label>تاريخ الميلاد<input name="birth" type="date" required></label>
       <label>الطول (سم)<input name="height" type="number" min="80" max="250" required></label>
       <label>الوزن (كجم)<input name="weight" type="number" min="20" max="200" required></label>
       <label>التقييم العام (OVR)<input name="ovr" type="number" min="1" max="99" required></label>
-      <label>صورة من النادي تأكد الـ OVR<input type="file" id="proofInput" accept="image/*" required></label>
+      <label>صورة من النادي تأكد الـ OVR (اختياري)<input type="file" id="proofInput" accept="image/*"></label>
       <fieldset id="stats" class="form" hidden disabled style="border:0">
         <label>مباريات<input name="matches" type="number" min="0" max="2000" value="0" required></label><label>أهداف<input name="goals" type="number" min="0" max="3000" value="0" required></label><label>تمريرات حاسمة<input name="assists" type="number" min="0" max="3000" value="0" required></label>
       </fieldset>

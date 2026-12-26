@@ -90,6 +90,7 @@ h2, .details dd { overflow-wrap: anywhere; text-align: center; }
 
 .delete { min-height: 48px; border: 1px solid #ff6b6b; border-radius: 14px; background: transparent; color: #ff6b6b; font: 700 15px Cairo, sans-serif; cursor: pointer; grid-column: 1 / -1; }
 .form[hidden] { display:none; }
+
     .form { display:flex; flex-direction:column; gap:12px; }
     label { display:flex; flex-direction:column; gap:4px; font-size:14px; color:var(--muted); }
     input, select { width:100%; min-height:48px; padding:8px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:#fff; font:16px Cairo,sans-serif; color-scheme:dark; }
