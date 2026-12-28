@@ -66,11 +66,13 @@ h2, .details dd { overflow-wrap: anywhere; text-align: center; }
 .chips { flex-wrap: wrap; justify-content: center; }
 .details div { flex-wrap: wrap; gap: 4px 12px; }
 
+
 @media (max-width: 340px) {
   .stats { gap: 6px; }
   .stats .card { padding: 10px 4px; }
   .stats span { font-size: 12px; }
 }
+
 
 @media (min-width: 700px) {
   .screen {
@@ -89,9 +91,33 @@ h2, .details dd { overflow-wrap: anywhere; text-align: center; }
 }
 
 .delete { min-height: 48px; border: 1px solid #ff6b6b; border-radius: 14px; background: transparent; color: #ff6b6b; font: 700 15px Cairo, sans-serif; cursor: pointer; grid-column: 1 / -1; }
-.form[hidden] { display:none; }
 
-    .form { display:flex; flex-direction:column; gap:12px; }
-    label { display:flex; flex-direction:column; gap:4px; font-size:14px; color:var(--muted); }
-    input, select { width:100%; min-height:48px; padding:8px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:#fff; font:16px Cairo,sans-serif; color-scheme:dark; }
-    @media (min-width:700px) { .screen { display:flex; max-width:520px; } }
+
+body { background: radial-gradient(circle at 20% 0%, #1d4d7a, transparent 55%), radial-gradient(circle at 90% 80%, #3b1f66, transparent 50%), var(--bg); min-height: 100dvh; }
+.fcard {
+  --c1: #d79a6a; --c2: #6e3f22;
+  width: min(100%, 290px); padding: 24px 20px 40px; color: #111;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: linear-gradient(160deg, var(--c1), var(--c2) 130%);
+  clip-path: polygon(8% 0, 92% 0, 100% 6%, 100% 50%, 100% 92%, 50% 100%, 0 92%, 0 6%);
+  transition: clip-path .8s;
+}
+.fcard[data-tier="1"] { --c1: #f2f5f8; --c2: #7d8a99; clip-path: polygon(0 5%, 50% 0, 100% 5%, 96% 50%, 100% 90%, 50% 100%, 0 90%, 4% 50%); }
+.fcard[data-tier="2"] { --c1: #fff0a8; --c2: #b8860b; clip-path: polygon(0 8%, 50% 0, 100% 8%, 100% 45%, 94% 88%, 50% 100%, 6% 88%, 0 45%); }
+.fcard[data-tier="3"] { --c1: #8ff5ff; --c2: #7b3ff2; clip-path: polygon(15% 3%, 50% 0, 85% 3%, 100% 30%, 90% 85%, 50% 100%, 10% 85%, 0 30%); }
+.fcard .top { align-self: flex-start; display: flex; flex-direction: column; font-weight: 700; }
+.fcard .top strong { font-size: 24px; }
+.fcard .avatar { border-radius: 24px; color: #fff; }
+.fcard .under { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-weight: 700; border-top: 1px solid #0005; padding-top: 6px; width: 100%; }
+.fcard .chip { background: #111; border-color: #111; color: #fff; }
+.fcard.upgrade { animation: upgrade 1.4s ease; }
+@keyframes upgrade {
+  40% { transform: rotateY(180deg) scale(1.08); filter: brightness(2); }
+  100% { transform: rotateY(360deg); }
+}
+@media (prefers-reduced-motion: reduce) { .fcard, .fcard.upgrade { animation: none; transition: none; } }
+.preview { background: transparent; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); padding: 8px 16px; font: 14px Cairo, sans-serif; cursor: pointer; }
+.attrs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 16px; text-align: center; }
+.attrs strong { display: block; font-size: 26px; color: #4ade80; }
+.attrs span { font-size: 13px; color: var(--muted); }
+@media (min-width: 700px) { .profile { grid-row: 2 / 5; } .attrs { grid-column: 2; grid-row: 4; } }

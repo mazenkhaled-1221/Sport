@@ -11,23 +11,28 @@
   <main class="screen">
     <h1>هوية اللاعب</h1>
 
-    <section class="card profile">
-      <div class="avatar" id="photo">صورة اللاعب</div>
-      <h2 id="name">[اسم اللاعب]</h2>
-      <p class="muted" id="club">[المركز] · [النادي]</p>
-      <div class="chips">
+    <section class="profile">
+      <div class="fcard" id="fcard" data-tier="0">
+        <div class="top"><strong id="ovr">OVR —</strong><span id="pos"></span></div>
+        <span id="tier"></span>
+        <div class="avatar" id="photo">صورة اللاعب</div>
+        <h2 id="name">[اسم اللاعب]</h2>
+        <div class="under"><span id="nation"></span><span id="club"></span></div>
         <span class="chip" id="number">رقم [00]</span>
-        <span class="chip outline" id="ovr">OVR —</span>
       </div>
-      
       <span class="status pending">قيد المراجعة</span>
+      <p class="muted" id="next"></p>
+      <button type="button" class="preview" id="preview">جرّب شكل الترقية</button>
     </section>
 
     <section class="stats">
       <div class="card"><strong id="matches">0</strong><span>مباريات</span></div>
       <div class="card"><strong id="goals">0</strong><span>أهداف</span></div>
       <div class="card"><strong id="assists">0</strong><span>تمريرات حاسمة</span></div>
+      <div class="card" id="cleansBox" hidden><strong id="cleans">0</strong><span>شباك نظيفة</span></div>
     </section>
+
+    <section class="card attrs"><div><strong id="pac">—</strong><span>السرعة</span></div><div><strong id="sho">—</strong><span>التسديد</span></div><div><strong id="pas">—</strong><span>التمرير</span></div><div><strong id="dri">—</strong><span>المراوغة</span></div><div><strong id="def">—</strong><span>الدفاع</span></div><div><strong id="phy">—</strong><span>البدني</span></div></section>
 
     <dl class="card details">
       <div><dt>رقم اللاعب</dt><dd id="pid">—</dd></div>
@@ -41,5 +46,6 @@
     <button type="button" class="delete" id="delete">مسح الأكونت</button>
   </main>
   <script src="player.js"></script>
+  <script src="card.js"></script>
 </body>
 </html>

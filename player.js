@@ -6,7 +6,10 @@ if (!player) {
 } else {
   const set = (id, text) => (document.getElementById(id).textContent = text);
   set('name', player.name);
-  set('club', `${player.position} · ${player.club}`);
+  set('club', player.club || 'لاعب حر');
+  set('pos', player.position);
+  set('nation', player.nation || '—');
+  for (const key of ['pac', 'sho', 'pas', 'dri', 'def', 'phy']) set(key, player[key] || '—');
   set('number', `رقم ${player.number}`);
   set('pid', player.id);
   set('ovr', `OVR ${player.ovr ?? '—'}`);
@@ -17,7 +20,7 @@ if (!player) {
     const img = new Image();
     img.src = player.photo;
     img.alt = player.name;
-    img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:50%';
+    img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:inherit';
     document.getElementById('photo').replaceChildren(img);
   }
 }

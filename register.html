@@ -6,7 +6,13 @@
   <title>تسجيل لاعب</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
-  
+  <style>
+    .form[hidden] { display:none; }
+    .form { display:flex; flex-direction:column; gap:12px; }
+    label { display:flex; flex-direction:column; gap:4px; font-size:14px; color:var(--muted); }
+    input, select { width:100%; min-height:48px; padding:8px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:#fff; font:16px Cairo,sans-serif; color-scheme:dark; }
+    @media (min-width:700px) { .screen { display:flex; max-width:520px; } }
+  </style>
 </head>
 <body>
   <main class="screen">
@@ -14,7 +20,7 @@
     <form class="form" id="form">
       <label>صورة اللاعب<input type="file" id="photoInput" accept="image/*"></label>
       <label>الاسم<input name="name" required maxlength="60" pattern=".*\S.*"></label>
-      <label>المركز<select name="position" required><option value="">اختار المركز</option><option>حارس مرمى</option><option>مدافع</option><option>وسط</option><option>مهاجم</option></select></label>
+      <label>المركز<select name="position" required><option value="">اختار المركز</option><optgroup label="حارس المرمى"><option value="GK">GK - حارس</option></optgroup><optgroup label="الدفاع"><option value="CB">CB - قلب دفاع</option><option value="LB">LB - ظهير أيسر</option><option value="RB">RB - ظهير أيمن</option><option value="LWB">LWB - ظهير جناح أيسر</option><option value="RWB">RWB - ظهير جناح أيمن</option></optgroup><optgroup label="الوسط"><option value="CDM">CDM - وسط مدافع</option><option value="CM">CM - وسط</option><option value="CAM">CAM - صانع ألعاب</option><option value="LM">LM - وسط أيسر</option><option value="RM">RM - وسط أيمن</option></optgroup><optgroup label="الهجوم"><option value="LW">LW - جناح أيسر</option><option value="RW">RW - جناح أيمن</option><option value="CF">CF - مهاجم متأخر</option><option value="ST">ST - رأس حربة</option></optgroup></select></label>
       <label>النادي (اختياري)<input name="club" maxlength="60" placeholder="اسم النادي أو لاعب حر"><small>لو بتلعب في نادي اكتب اسمه، لو مش في نادي اكتب لاعب حر</small></label>
       <label>رقم القميص<input name="number" type="number" min="1" max="99" required></label>
       <label>تاريخ الميلاد<input name="birth" type="date" required></label>
@@ -22,8 +28,16 @@
       <label>الوزن (كجم)<input name="weight" type="number" min="20" max="200" required></label>
       <label>التقييم العام (OVR)<input name="ovr" type="number" min="1" max="99" required></label>
       <label>صورة من النادي تأكد الـ OVR (اختياري)<input type="file" id="proofInput" accept="image/*"></label>
+      <label>الجنسية<select name="nation" id="nationSelect" required><option value="">اختار الجنسية</option></select></label>
+      <label>السرعة (اختياري)<input name="pac" type="number" min="1" max="99"></label>
+      <label>التسديد (اختياري)<input name="sho" type="number" min="1" max="99"></label>
+      <label>التمرير (اختياري)<input name="pas" type="number" min="1" max="99"></label>
+      <label>المراوغة (اختياري)<input name="dri" type="number" min="1" max="99"></label>
+      <label>الدفاع (اختياري)<input name="def" type="number" min="1" max="99"></label>
+      <label>البدني (اختياري)<input name="phy" type="number" min="1" max="99"></label>
       <fieldset id="stats" class="form" hidden disabled style="border:0">
         <label>مباريات<input name="matches" type="number" min="0" max="2000" value="0" required></label><label>أهداف<input name="goals" type="number" min="0" max="3000" value="0" required></label><label>تمريرات حاسمة<input name="assists" type="number" min="0" max="3000" value="0" required></label>
+        <label>شباك نظيفة (للحارس والمدافعين)<input name="cleans" type="number" min="0" max="2000" value="0" required></label>
       </fieldset>
       <button type="submit" id="submit" class="share">تسجيل</button>
     </form>

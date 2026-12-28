@@ -6,6 +6,13 @@ function load() {
   catch { return {}; }
 }
 const old = load();
+// قائمة الجنسيات بالعربي
+const countryNames = new Intl.DisplayNames(['ar'], { type: 'region' });
+'EG SA AE QA KW BH OM YE IQ SY JO LB PS SD LY TN DZ MA MR SO DJ KM FR ES DE IT GB PT NL BE HR CH DK SE NO PL RS TR BR AR UY CO CL MX US CA NG GH CM SN CI ML ZA KE ET JP KR CN IR IN AU'
+  .split(' ')
+  .map((code) => countryNames.of(code))
+  .sort((a, b) => a.localeCompare(b, 'ar'))
+  .forEach((name) => document.getElementById('nationSelect').add(new Option(name, name)));
 const proofInput = document.getElementById('proofInput');
 if (old.id) {
   document.getElementById('title').textContent = 'تعديل البيانات';
@@ -41,6 +48,7 @@ form.addEventListener('submit', async (event) => {
     player.matches ??= '0';
     player.goals ??= '0';
     player.assists ??= '0';
+    player.cleans ??= '0';
     player.id = old.id || 'ID-' + String(Date.now()).slice(-6);
     localStorage.setItem('player', JSON.stringify(player));
     location.href = 'index.html';
